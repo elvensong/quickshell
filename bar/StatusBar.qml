@@ -58,8 +58,8 @@ PanelWindow	{
 		anchors.rightMargin: statusBar.gap
 		radius: height / 2
 		color: theme.background
-		border.width: 1
-		border.color: Qt.rgba(theme.textDisabled.r, theme.textDisabled.g, theme.textDisabled.b, 0.45)
+		border.width: 2
+		border.color: Qt.rgba(theme.textDisabled.r, theme.textDisabled.g, theme.textDisabled.b, 0.85)
 	}
 
 	RowLayout {
