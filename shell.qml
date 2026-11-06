@@ -8,15 +8,10 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Notifications
-import "widgets/Popout"
-import "widgets/AudioWidget"
+import "bar"
 import "modules/Theme"
-import "themes"
-import "process/InternetStatus"
-import "process/VpnStatus"
-import "process/AudioStatus"
-import "modules/IconButton"
-import "process/LoadConfig"
+import "popouts"
+import "services"
 
 ShellRoot {
 
