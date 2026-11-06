@@ -6,6 +6,7 @@ import Quickshell.Io
 
 // Lists images under the wallpaper folder (wm-config.json "wallpaper.directory", searched recursively)
 // and sets them through hyprpaper, saving the choice to hyprpaper.conf so it survives a restart.
+// Each theme variant remembers its pick in "wallpaper.perTheme" (keyed by ThemeManager.currentThemeKey).
 Singleton {
 	id: root
 
@@ -28,8 +29,25 @@ Singleton {
 		scan.running = true
 	}
 
-	function apply(path) {
+	function rememberedFor(key) {
+		const perTheme = LoadConfig.config.wallpaper && LoadConfig.config.wallpaper.perTheme
+		return expandHome((perTheme && perTheme[key]) || "")
+	}
+
+	function applyForTheme() {
+		const path = rememberedFor(ThemeManager.currentThemeKey)
+		if (LoadConfig.loaded && path !== "" && path !== current) apply(path, false)
+	}
+
+	function apply(path, remember = true) {
 		current = path
+		if (remember && LoadConfig.loaded) {
+			const config = LoadConfig.config
+			config.wallpaper = config.wallpaper || {}
+			config.wallpaper.perTheme = config.wallpaper.perTheme || {}
+			config.wallpaper.perTheme[ThemeManager.currentThemeKey] = path
+			LoadConfig.save()
+		}
 		setWallpaper.command = [
 			"sh", "-c",
 			// Persist first (keeps the monitor field), then switch live; restart hyprpaper if IPC is unavailable (e.g. niri).
@@ -42,6 +60,13 @@ Singleton {
 	}
 
 	onDirectoryChanged: refresh()
+
+	Connections {
+		target: ThemeManager
+		// callLater: applyThemeEntry sets several properties; act once the theme is final and config is loaded
+		function onCurrentThemeKeyChanged() { Qt.callLater(root.applyForTheme) }
+	}
+
 	Component.onCompleted: readCurrent.running = true
 
 	Process {

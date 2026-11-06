@@ -67,6 +67,7 @@ PanelWindow {
 				icon: "󰸉"
 				title: "Wallpaper"
 				subtitle: Wallpaper.files.length + " images · " + Wallpaper.directory
+					+ " · saved for " + ThemeManager.currentThemeFamily + " " + ThemeManager.currentThemeMode
 			}
 
 			GridView {

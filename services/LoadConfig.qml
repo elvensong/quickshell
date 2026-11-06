@@ -12,11 +12,17 @@ Singleton {
   property var config: ({})
   property bool loaded: false
 
+  // Never writes before the file was read, so a half-initialised {} can't clobber it
+  function save() {
+    if (!loaded) return
+    configFile.setText(JSON.stringify(config, null, 2) + "\n")
+  }
+
   function saveTheme() {
-    if (!loaded || (config.theme === ThemeManager.currentThemeFamily && config.mode === ThemeManager.currentThemeMode)) return
+    if (config.theme === ThemeManager.currentThemeFamily && config.mode === ThemeManager.currentThemeMode) return
     config.theme = ThemeManager.currentThemeFamily
     config.mode = ThemeManager.currentThemeMode
-    configFile.setText(JSON.stringify(config, null, 2) + "\n")
+    save()
   }
 
   FileView {
