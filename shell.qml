@@ -30,6 +30,18 @@ ShellRoot {
 
 	NotificationPanel {}
 
+	WallpaperPicker {
+		id: wallpaperPicker
+	}
+
+	IpcHandler {
+		target: "wallpaper"
+
+		function toggle(): void {
+			wallpaperPicker.shown = !wallpaperPicker.shown
+		}
+	}
+
 	// Transparent overlay under the bar that hosts the popouts; its input mask follows the open popout.
 	PanelWindow {
 		id: statusPanel
@@ -55,6 +67,7 @@ ShellRoot {
 
 		StatusBar {
 			id: statusBarWidget
+			onWallpaperRequested: wallpaperPicker.shown = !wallpaperPicker.shown
 
 			function popoutForAction(actionType) {
 				const popout = ({

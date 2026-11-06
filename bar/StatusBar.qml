@@ -30,6 +30,7 @@ PanelWindow	{
 	signal enterIcon(QtObject iconMA, string actionType)
 	signal exitIcon(string actionType)
 	signal toggleIcon(QtObject iconMA, string actionType)
+	signal wallpaperRequested()
 	// Space between the floating bar and the screen edges; popouts hang this far below it too
 	readonly property int gap: 8
 	implicitHeight: 50 + gap
@@ -142,6 +143,16 @@ PanelWindow	{
 					id: audioWidget
 					anchors.centerIn: parent
 				}
+			}
+
+			IconButton {
+				width: 40
+				height: 40
+				anchors.verticalCenter: parent.verticalCenter
+				icon: "󰸉"
+				fontSize: 22
+				iconColor: theme.accent
+				onClicked: statusBar.wallpaperRequested()
 			}
 
 			IconButton {
