@@ -8,7 +8,6 @@ import Quickshell.Widgets
 import Quickshell.Services.SystemTray
 
 import "modules/IconButton"
-import "modules/SideBar"
 import "modules/Theme"
 import "themes"
 import "widgets/NetworkWidget"

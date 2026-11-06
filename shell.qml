@@ -8,7 +8,6 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Notifications
-import "modules/SideBar"
 import "widgets/Popout"
 import "widgets/AudioWidget"
 import "modules/Theme"
@@ -17,8 +16,6 @@ import "process/InternetStatus"
 import "process/VpnStatus"
 import "process/AudioStatus"
 import "modules/IconButton"
-import "process/NotiServer"
-import "widgets/NotificationReport"
 import "process/LoadConfig"
 
 ShellRoot {
