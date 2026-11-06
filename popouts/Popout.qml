@@ -20,8 +20,8 @@ Rectangle {
 	implicitHeight: expandedHeight
 	width: expandedWidth
 	height: edge === "top" ? (showing ? expandedHeight : 0) : expandedHeight
-	topLeftRadius: 0
-	topRightRadius: edge === "top" ? 0 : theme.popout.topRightRadius
+	topLeftRadius: edge === "top" ? theme.popout.bottomRightRadius : 0
+	topRightRadius: edge === "top" ? theme.popout.bottomRightRadius : theme.popout.topRightRadius
 	bottomLeftRadius: edge === "top" ? theme.popout.bottomRightRadius : 0
 	bottomRightRadius: theme.popout.bottomRightRadius
 	color: theme.background

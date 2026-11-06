@@ -74,7 +74,7 @@ ShellRoot {
 			function showPopout(popout, iconMA) {
 				const iconCenter = iconMA.mapToItem(null, iconMA.width / 2, iconMA.height)
 				popout.setX(iconCenter.x)
-				popout.setY(0)
+				popout.setY(statusBarWidget.gap)
 				popout.setShow(true)
 				statusPanel.mask.item = popout
 			}

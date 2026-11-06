@@ -30,8 +30,10 @@ PanelWindow	{
 	signal enterIcon(QtObject iconMA, string actionType)
 	signal exitIcon(string actionType)
 	signal toggleIcon(QtObject iconMA, string actionType)
-	implicitHeight: 50
-	color: theme.background
+	// Space between the floating bar and the screen edges; popouts hang this far below it too
+	readonly property int gap: 8
+	implicitHeight: 50 + gap
+	color: "transparent"
 	WlrLayershell.keyboardFocus: workspaceRenamePromptOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
 	function openWorkspaceRenamePrompt() {
@@ -48,13 +50,22 @@ PanelWindow	{
 		right: true
 	}
 
+	Rectangle {
+		id: barBackground
+		anchors.fill: parent
+		anchors.topMargin: statusBar.gap
+		anchors.leftMargin: statusBar.gap
+		anchors.rightMargin: statusBar.gap
+		radius: height / 2
+		color: theme.background
+		border.width: 1
+		border.color: Qt.rgba(theme.textDisabled.r, theme.textDisabled.g, theme.textDisabled.b, 0.45)
+	}
+
 	RowLayout {
 		id: barLayout
-		anchors.fill: parent
-		anchors.leftMargin: 6
-		anchors.rightMargin: 6
-		anchors.topMargin: 5
-		anchors.bottomMargin: 5
+		anchors.fill: barBackground
+		anchors.margins: 5
 		spacing: 8
 
 		Loader {
@@ -149,20 +160,9 @@ PanelWindow	{
 		}
 	}
 
-	// Bottom edge of the bar
-	Rectangle {
-		anchors.left: parent.left
-		anchors.right: parent.right
-		anchors.bottom: parent.bottom
-		height: 1
-		color: theme.textDisabled
-		opacity: 0.45
-	}
-
 	Clock {
 		id: clockWidget
-		anchors.horizontalCenter: parent.horizontalCenter
-		anchors.verticalCenter: parent.verticalCenter
+		anchors.centerIn: barBackground
 		z: 2
 	}
 
