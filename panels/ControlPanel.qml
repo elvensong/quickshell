@@ -9,6 +9,7 @@ Scope {
 	readonly property QtObject theme: ThemeManager.currentTheme
 	property bool controlPanelVisible: false
 	property bool themeDialogVisible: false
+	signal wallpaperRequested()
 
 	Timer {
 		id: controlPanelHideTimer
@@ -369,6 +370,76 @@ Scope {
 							anchors.rightMargin: 20
 							color: themeDialogVisible ? theme.accent : theme.primary
 							opacity: themePickerButton.hovered || themeDialogVisible ? 0.75 : 0.42
+						}
+					}
+				}
+
+				Button {
+					id: wallpaperButton
+					implicitHeight: 74
+					leftPadding: 16
+					rightPadding: 18
+					onClicked: wallpaperRequested()
+
+					contentItem: Row {
+						spacing: 12
+
+						Rectangle {
+							width: 40
+							height: 40
+							radius: 12
+							anchors.verticalCenter: parent.verticalCenter
+							color: theme.surface
+							border.color: theme.border
+							border.width: 1
+
+							Text {
+								anchors.centerIn: parent
+								text: "󰸉"
+								font.pixelSize: 20
+								font.family: theme.iconFont
+								color: theme.accent
+							}
+						}
+
+						Column {
+							anchors.verticalCenter: parent.verticalCenter
+							spacing: 2
+
+							Text {
+								text: "Wallpaper"
+								font.pixelSize: 15
+								font.family: theme.fontFamily
+								font.weight: 700
+								color: theme.foreground
+							}
+
+							Text {
+								width: Math.min(implicitWidth, 160)
+								text: Wallpaper.current !== "" ? Wallpaper.current.split("/").pop() : "Choose…"
+								font.pixelSize: 12
+								font.family: theme.fontFamily
+								color: theme.textDisabled
+								elide: Text.ElideMiddle
+							}
+						}
+					}
+
+					background: Rectangle {
+						implicitHeight: 74
+						color: wallpaperButton.hovered ? theme.hover : theme.background
+						border.color: theme.border
+						border.width: 1
+						radius: 14
+
+						Rectangle {
+							width: parent.width
+							height: 4
+							radius: 2
+							anchors.bottom: parent.bottom
+							anchors.bottomMargin: 10
+							color: theme.primary
+							opacity: wallpaperButton.hovered ? 0.75 : 0.42
 						}
 					}
 				}

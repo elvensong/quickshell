@@ -26,7 +26,9 @@ ShellRoot {
 		}
 	}
 
-	ControlPanel {}
+	ControlPanel {
+		onWallpaperRequested: wallpaperPicker.shown = !wallpaperPicker.shown
+	}
 
 	NotificationPanel {}
 
@@ -67,7 +69,6 @@ ShellRoot {
 
 		StatusBar {
 			id: statusBarWidget
-			onWallpaperRequested: wallpaperPicker.shown = !wallpaperPicker.shown
 
 			function popoutForAction(actionType) {
 				const popout = ({
