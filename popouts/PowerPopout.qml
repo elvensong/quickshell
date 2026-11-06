@@ -1,5 +1,5 @@
 import QtQuick
-import Quickshell.Io
+import Quickshell
 import "../components"
 
 Popout {
@@ -41,10 +41,8 @@ Popout {
 						MouseArea {
 							anchors.fill: parent
 							hoverEnabled: true
-							onClicked: {
-								powerCmd.command = modelData.command
-								powerCmd.running = true
-							}
+							// Detached: hyprshutdown forks and must outlive quickshell (it closes quickshell itself)
+							onClicked: Quickshell.execDetached(modelData.command)
 						}
 
 						Column {
@@ -56,10 +54,6 @@ Popout {
 					}
 				}
 			}
-		}
-
-		Process {
-			id: powerCmd
 		}
 	}
 }
