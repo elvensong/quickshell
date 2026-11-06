@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import QtQuick.Controls
 import Quickshell.Io
+import "../components"
 import "../services"
 
 Item {
@@ -23,12 +24,8 @@ Item {
         command: ["kitty", "--class", "htop-popup", "-e", "btop"]
     }
 
-    Rectangle {
+    Pill {
         anchors.fill: parent
-        radius: theme.wsContainer.radius
-        border.width: 1
-        border.color: theme.border
-        color: theme.surface
 
         Row {
             id: systemMonitorRow

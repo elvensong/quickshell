@@ -3,6 +3,7 @@ import Quickshell.Services.UPower
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
+import "../components"
 import "../services"
 
 
@@ -19,13 +20,8 @@ Item {
     property bool isCharging: battery.state === UPowerDeviceState.Charging
     property bool isFullyCharged: battery.state === UPowerDeviceState.FullyCharged
 
-    Rectangle {
+    Pill {
         anchors.fill: parent
-        radius: theme.wsContainer.radius
-        border.width: 2
-        border.color: theme.border
-        color: theme.surface
-        anchors.margins: 0
 
         Row {
             id: batteryRow

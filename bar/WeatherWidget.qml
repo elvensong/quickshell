@@ -20,7 +20,7 @@ Item {
         radius: theme.wsContainer.radius
         color: pressed ? theme.selected : hovered ? theme.hover : theme.surface
         border.color: hovered || pressed ? theme.primary : theme.border
-        border.width: 1
+        border.width: theme.wsContainer.borderWidth
         scale: pressed ? 0.96 : 1
         clip: true
 

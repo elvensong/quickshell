@@ -23,13 +23,8 @@ Item {
     property var wifi: InternetStatus.wifi
     property var ethernet: InternetStatus.ethernet
 
-    Rectangle {
+    Pill {
         anchors.fill: parent
-        radius: theme.wsContainer.radius
-        border.width: 2
-        border.color: theme.border
-        color: theme.surface
-        anchors.margins: 0  // No margins on the rectangle itself, padding is handled by the column
 
         Row {
             id: networkWidgetRow

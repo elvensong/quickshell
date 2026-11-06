@@ -149,6 +149,16 @@ PanelWindow	{
 		}
 	}
 
+	// Bottom edge of the bar
+	Rectangle {
+		anchors.left: parent.left
+		anchors.right: parent.right
+		anchors.bottom: parent.bottom
+		height: 1
+		color: theme.textDisabled
+		opacity: 0.45
+	}
+
 	Clock {
 		id: clockWidget
 		anchors.horizontalCenter: parent.horizontalCenter

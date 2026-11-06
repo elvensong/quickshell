@@ -9,7 +9,7 @@ QtObject {
 
     property QtObject wsContainer: QtObject {
         property int radius: 40
-        property int borderWidth: 2
+        property int borderWidth: 1
     }
 
     property QtObject popout: QtObject {

@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Widgets
 import QtQuick
 import QtQuick.Controls
+import "../components"
 import "../services"
 
 Item {
@@ -13,12 +14,9 @@ Item {
 
 	signal toggleIcon(QtObject iconMA, string actionType)
 
-	Rectangle {
+	Pill {
 		anchors.fill: parent
-		radius: theme.wsContainer.radius
-		border.width: 2
-		border.color: panelMouse.containsMouse ? theme.primary : theme.border
-		color: panelMouse.containsMouse ? theme.hover : theme.surface
+		hovered: panelMouse.containsMouse
 
 		MouseArea {
 			id: panelMouse

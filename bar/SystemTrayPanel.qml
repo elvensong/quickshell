@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Services.SystemTray
 import QtQuick
 import QtQuick.Controls
+import "../components"
 import "../services"
 
 
@@ -19,12 +20,8 @@ Item {
     height: 40
     visible: implicitWidth > 0
 
-    Rectangle {
+    Pill {
         anchors.fill: parent
-        radius: theme.wsContainer.radius
-        color: theme.surface
-        border.color: theme.border
-        border.width: 1
     }
 
     Row {
