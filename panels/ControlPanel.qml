@@ -257,68 +257,49 @@ Scope {
 
 				Button {
 					id: themePickerButton
-					//property int horizontalPadding: 16
-					property int contentSpacing: 12
-					implicitWidth: (horizontalPadding * 2)
-						+ themeColorChip.width
-						+ contentSpacing
-						+ themeTextColumn.implicitWidth
-						+ contentSpacing
-						+ themeChevron.implicitWidth
 					implicitHeight: 74
+					leftPadding: 16
+					rightPadding: 18
 					onClicked: themeDialogVisible = !themeDialogVisible
 
-					contentItem: Item {
-						implicitWidth: themePickerButton.implicitWidth
-						implicitHeight: 40
+					contentItem: Row {
+						spacing: 12
 
+						// Live swatch of the current palette
 						Rectangle {
-							id: themeColorChip
 							width: 40
 							height: 40
 							radius: 12
-							x: themePickerButton.horizontalPadding
 							anchors.verticalCenter: parent.verticalCenter
 							color: theme.surface
 							border.color: themeDialogVisible ? theme.accent : theme.border
 							border.width: 1
 
-							Rectangle {
-								width: 12
-								height: 12
-								radius: 6
-								x: 8
-								y: 8
-								color: theme.primary
-							}
+							Grid {
+								anchors.centerIn: parent
+								columns: 2
+								spacing: 4
 
-							Rectangle {
-								width: 12
-								height: 12
-								radius: 6
-								x: 20
-								y: 8
-								color: theme.accent
-							}
+								Repeater {
+									model: [theme.primary, theme.accent, theme.warning, theme.positive]
 
-							Rectangle {
-								width: 12
-								height: 12
-								radius: 6
-								x: 14
-								y: 20
-								color: theme.warning
+									Rectangle {
+										required property color modelData
+										width: 11
+										height: 11
+										radius: 4
+										color: modelData
+									}
+								}
 							}
 						}
 
 						Column {
-							id: themeTextColumn
-							x: themeColorChip.x + themeColorChip.width + themePickerButton.contentSpacing
 							anchors.verticalCenter: parent.verticalCenter
 							spacing: 2
 
 							Text {
-								text: "Choose Theme"
+								text: "Theme"
 								font.pixelSize: 15
 								font.family: theme.fontFamily
 								font.weight: 700
@@ -326,7 +307,7 @@ Scope {
 							}
 
 							Text {
-								text: ThemeManager.currentThemeFamily
+								text: ThemeManager.currentThemeFamily + " · " + ThemeManager.currentThemeMode
 								font.pixelSize: 12
 								font.family: theme.fontFamily
 								color: themeDialogVisible ? theme.accent : theme.textDisabled
@@ -334,44 +315,44 @@ Scope {
 						}
 
 						Text {
-							id: themeChevron
-							x: themeTextColumn.x + themeTextColumn.implicitWidth + themePickerButton.contentSpacing
 							anchors.verticalCenter: parent.verticalCenter
-							text: themeDialogVisible ? "▴" : "▾"
-							font.pixelSize: 16
-							font.family: theme.fontFamily
+							text: "󰅀"
+							font.pixelSize: 18
+							font.family: theme.iconFont
 							color: themeDialogVisible ? theme.accent : theme.textDisabled
+							rotation: themeDialogVisible ? 180 : 0
+
+							Behavior on rotation {
+								NumberAnimation {
+									duration: 200
+									easing.type: Easing.OutCubic
+								}
+							}
 						}
 					}
 
 					background: Rectangle {
-						implicitWidth: themePickerButton.implicitWidth
-						implicitHeight: themePickerButton.implicitHeight
+						implicitHeight: 74
 						color: themePickerButton.hovered || themeDialogVisible ? theme.hover : theme.background
 						border.color: themeDialogVisible ? theme.accent : theme.border
 						border.width: 1
 						radius: 14
 
-						Rectangle {
-							anchors.fill: parent
-							anchors.margins: 1
-							radius: 13
-							color: "transparent"
-							border.color: themeDialogVisible ? Qt.rgba(theme.accent.r, theme.accent.g, theme.accent.b, 0.18) : "transparent"
-							border.width: 1
+						Behavior on color {
+							ColorAnimation {
+								duration: 150
+							}
 						}
 
 						Rectangle {
-							width: parent.width
-							height: 4
+							width: parent.width - 32
+							height: 3
 							radius: 2
 							anchors.bottom: parent.bottom
-							anchors.bottomMargin: 10
+							anchors.bottomMargin: 8
 							anchors.horizontalCenter: parent.horizontalCenter
-							anchors.leftMargin: 20
-							anchors.rightMargin: 20
 							color: themeDialogVisible ? theme.accent : theme.primary
-							opacity: themePickerButton.hovered || themeDialogVisible ? 0.75 : 0.42
+							opacity: themePickerButton.hovered || themeDialogVisible ? 0.75 : 0.35
 						}
 					}
 				}
@@ -435,13 +416,14 @@ Scope {
 						radius: 14
 
 						Rectangle {
-							width: parent.width
-							height: 4
+							width: parent.width - 32
+							height: 3
 							radius: 2
 							anchors.bottom: parent.bottom
-							anchors.bottomMargin: 10
+							anchors.bottomMargin: 8
+							anchors.horizontalCenter: parent.horizontalCenter
 							color: theme.primary
-							opacity: wallpaperButton.hovered ? 0.75 : 0.42
+							opacity: wallpaperButton.hovered ? 0.75 : 0.35
 						}
 					}
 				}
