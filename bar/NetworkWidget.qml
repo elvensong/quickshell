@@ -20,13 +20,8 @@ Item {
     signal exitIcon(string actionType)
     signal toggleIcon(QtObject iconMA, string actionType)
 
-    // Load the InternetStatus singleton
-    InternetStatus {
-        id: internetStatus
-    }
-
-    property var wifi: internetStatus.wifi
-    property var ethernet: internetStatus.ethernet
+    property var wifi: InternetStatus.wifi
+    property var ethernet: InternetStatus.ethernet
 
     Rectangle {
         anchors.fill: parent

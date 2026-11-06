@@ -1,9 +1,10 @@
-// File: modules/Internet/InternetStatus.qml
-//pragma Singleton
+pragma Singleton
+
+import Quickshell
 import Quickshell.Io
 import QtQuick
 
-Item {
+Singleton {
     id: netStatus
 
 	property alias wifi: wifi

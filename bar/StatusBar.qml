@@ -27,21 +27,6 @@ PanelWindow	{
 		}
 		return ""
 	}
-	property var wifiInfo: null
-	property alias weatherDetails: weatherWidget.detailsText
-	property alias weatherLocation: weatherWidget.resolvedLocation
-	property alias weatherTemperature: weatherWidget.temperature
-	property alias weatherFeelsLike: weatherWidget.apparentTemperature
-	property alias weatherHumidity: weatherWidget.humidity
-	property alias weatherRain: weatherWidget.rain
-	property alias weatherIsRaining: weatherWidget.isRaining
-	property alias weatherPrecipitation: weatherWidget.precipitation
-	property alias weatherCloudCover: weatherWidget.cloudCover
-	property alias weatherWindSpeed: weatherWidget.windSpeed
-	property alias weatherCondition: weatherWidget.weatherCondition
-	property alias weatherConditionType: weatherWidget.weatherConditionType
-	property alias weatherConditionIcon: weatherWidget.weatherConditionIcon
-	property alias weatherUpdatedAt: weatherWidget.updatedAt
 	signal enterIcon(QtObject iconMA, string actionType)
 	signal exitIcon(string actionType)
 	signal toggleIcon(QtObject iconMA, string actionType)
@@ -105,7 +90,6 @@ PanelWindow	{
 				WeatherWidget {
 					id: weatherWidget
 					anchors.centerIn: parent
-					wifiInfo: statusBar.wifiInfo
 				}
 			}
 

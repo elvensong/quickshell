@@ -589,18 +589,12 @@ ShellRoot {
 			right: true
 		}
 
-		InternetStatus {
-			id: internetStatus
-		}
-		property var wifi: internetStatus.wifi
-		property var ethernet: internetStatus.ethernet
 
 		//implicitWidth: 50
 
 			//Layout.fillHeight: true
 		StatusBar {
 			id: statusBarWidget
-			wifiInfo: statusPanel.wifi
 			function popoutForAction(actionType) {
 				switch (actionType) {
 					case "weather":
@@ -981,7 +975,7 @@ ShellRoot {
 
 							Text {
 								anchors.centerIn: parent
-								text: statusBarWidget.weatherConditionIcon
+								text: Weather.weatherConditionIcon
 								font.pixelSize: 30
 								font.family: theme.iconFont
 								color: theme.primary
@@ -995,7 +989,7 @@ ShellRoot {
 
 							Text {
 								width: parent.width
-								text: statusBarWidget.weatherLocation
+								text: Weather.resolvedLocation
 								font.pixelSize: 18
 								font.family: theme.fontFamily
 								font.weight: 700
@@ -1005,7 +999,7 @@ ShellRoot {
 
 							Text {
 								width: parent.width
-								text: statusBarWidget.weatherCondition
+								text: Weather.weatherCondition
 								font.pixelSize: 13
 								font.family: theme.fontFamily
 								color: theme.textDisabled
@@ -1020,7 +1014,7 @@ ShellRoot {
 
 						Text {
 							id: weatherTemperatureText
-							text: statusBarWidget.weatherTemperature
+							text: Weather.temperature
 							font.pixelSize: 42
 							font.family: theme.monoFont
 							font.weight: 600
@@ -1034,7 +1028,7 @@ ShellRoot {
 
 							Text {
 								width: parent.width
-								text: "Apparent " + statusBarWidget.weatherFeelsLike
+								text: "Apparent " + Weather.apparentTemperature
 								font.pixelSize: 14
 								font.family: theme.monoFont
 								color: theme.foreground
@@ -1043,7 +1037,7 @@ ShellRoot {
 
 							Text {
 								width: parent.width
-								text: statusBarWidget.weatherConditionType
+								text: Weather.weatherConditionType
 								font.pixelSize: 13
 								font.family: theme.fontFamily
 								font.weight: 600
@@ -1083,7 +1077,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Humidity"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusBarWidget.weatherHumidity; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
+									Text { text: Weather.humidity; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1102,17 +1096,17 @@ ShellRoot {
 
 								Text {
 									anchors.verticalCenter: parent.verticalCenter
-									text: statusBarWidget.weatherIsRaining === "Yes" ? "󰖖" : "󰖕"
+									text: Weather.isRaining === "Yes" ? "󰖖" : "󰖕"
 									font.pixelSize: 18
 									font.family: theme.iconFont
-									color: statusBarWidget.weatherIsRaining === "Yes" ? theme.primary : theme.accent
+									color: Weather.isRaining === "Yes" ? theme.primary : theme.accent
 								}
 
 								Column {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Rain"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusBarWidget.weatherRain; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
+									Text { text: Weather.rain; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1141,7 +1135,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Clouds"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusBarWidget.weatherCloudCover; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
+									Text { text: Weather.cloudCover; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1170,7 +1164,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Wind"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusBarWidget.weatherWindSpeed; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
+									Text { text: Weather.windSpeed; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1186,7 +1180,7 @@ ShellRoot {
 
 						Text {
 							anchors.centerIn: parent
-							text: "Updated " + statusBarWidget.weatherUpdatedAt
+							text: "Updated " + Weather.updatedAt
 							font.pixelSize: 12
 							font.family: theme.fontFamily
 							color: theme.textDisabled
@@ -1566,10 +1560,10 @@ ShellRoot {
 
 							Text {
 								anchors.centerIn: parent
-								text: statusPanel.wifi.ip !== "" ? "󰖩" : "󰖪"
+								text: InternetStatus.wifi.ip !== "" ? "󰖩" : "󰖪"
 								font.pixelSize: 30
 								font.family: theme.iconFont
-								color: statusPanel.wifi.ip !== "" ? theme.accent : theme.textDisabled
+								color: InternetStatus.wifi.ip !== "" ? theme.accent : theme.textDisabled
 							}
 						}
 
@@ -1580,7 +1574,7 @@ ShellRoot {
 
 							Text {
 								width: parent.width
-								text: statusPanel.wifi.ssid !== "" ? statusPanel.wifi.ssid : "Disconnected"
+								text: InternetStatus.wifi.ssid !== "" ? InternetStatus.wifi.ssid : "Disconnected"
 								font.pixelSize: 18
 								font.family: theme.fontFamily
 								font.weight: 700
@@ -1590,7 +1584,7 @@ ShellRoot {
 
 							Text {
 								width: parent.width
-								text: statusPanel.wifi.ip !== "" ? "Wi-Fi connected" : "No active Wi-Fi connection"
+								text: InternetStatus.wifi.ip !== "" ? "Wi-Fi connected" : "No active Wi-Fi connection"
 								font.pixelSize: 13
 								font.family: theme.fontFamily
 								color: theme.textDisabled
@@ -1624,7 +1618,7 @@ ShellRoot {
 								spacing: 1
 								Text { text: "IP address"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
 								Text {
-									text: statusPanel.wifi.ip !== "" ? statusPanel.wifi.ip : "--"
+									text: InternetStatus.wifi.ip !== "" ? InternetStatus.wifi.ip : "--"
 									font.pixelSize: 18
 									font.family: theme.monoFont
 									font.weight: 600
@@ -1664,7 +1658,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Interface"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusPanel.wifi.interfaceName !== "" ? statusPanel.wifi.interfaceName : "--"; font.pixelSize: 15; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
+									Text { text: InternetStatus.wifi.interfaceName !== "" ? InternetStatus.wifi.interfaceName : "--"; font.pixelSize: 15; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1693,7 +1687,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Signal"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusPanel.wifi.signalStrength > 0 ? statusPanel.wifi.signalStrength + "%" : "--"; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
+									Text { text: InternetStatus.wifi.signalStrength > 0 ? InternetStatus.wifi.signalStrength + "%" : "--"; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1722,7 +1716,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Speed"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusPanel.wifi.speed > 0 ? statusPanel.wifi.speed + " Mb/s" : "--"; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
+									Text { text: InternetStatus.wifi.speed > 0 ? InternetStatus.wifi.speed + " Mb/s" : "--"; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1751,7 +1745,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Gateway"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusPanel.wifi.gateway !== "" ? statusPanel.wifi.gateway : "--"; font.pixelSize: 14; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
+									Text { text: InternetStatus.wifi.gateway !== "" ? InternetStatus.wifi.gateway : "--"; font.pixelSize: 14; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1767,7 +1761,7 @@ ShellRoot {
 
 						Text {
 							anchors.centerIn: parent
-							text: "Latency " + (statusPanel.wifi.latency > 0 ? statusPanel.wifi.latency + " ms" : "--") + "  •  Loss " + statusPanel.wifi.packetLoss + "%"
+							text: "Latency " + (InternetStatus.wifi.latency > 0 ? InternetStatus.wifi.latency + " ms" : "--") + "  •  Loss " + InternetStatus.wifi.packetLoss + "%"
 							font.pixelSize: 12
 							font.family: theme.fontFamily
 							color: theme.textDisabled
