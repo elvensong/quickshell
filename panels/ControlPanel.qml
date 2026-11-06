@@ -28,7 +28,16 @@ Scope {
 		color: "transparent"
 		implicitHeight: 118
 		implicitWidth: controlPanelRow.implicitWidth + (screen.width * 0.02)
-		visible: controlPanelVisible || controlPanelAnimation.running
+		// 0 = tucked above the screen edge, 1 = fully shown. The window stays mapped until the slide-out finishes.
+		property real reveal: controlPanelVisible ? 1 : 0
+		visible: reveal > 0
+
+		Behavior on reveal {
+			NumberAnimation {
+				duration: 450
+				easing.type: Easing.InOutCubic
+			}
+		}
 
 		anchors {
 			top: true
@@ -39,7 +48,8 @@ Scope {
 			anchors.horizontalCenter: parent.horizontalCenter
 			width: parent.width
 			height: parent.height
-			y: controlPanelVisible ? 0 : -height
+			y: -height * (1 - controlPanel.reveal)
+			opacity: controlPanel.reveal
 
 			Item {
 				id: controlPanelBg
@@ -74,14 +84,6 @@ Scope {
 					anchors.topMargin: 10
 					color: theme.primary
 					opacity: 0.7
-				}
-			}
-
-			Behavior on y {
-				NumberAnimation {
-					id: controlPanelAnimation
-					duration: 300
-					easing.type: Easing.OutCubic
 				}
 			}
 
