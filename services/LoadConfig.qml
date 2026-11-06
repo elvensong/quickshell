@@ -3,7 +3,6 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import "../modules/Theme"
 
 //TODO: tidy up this theme file loading, make it load first, add per-computer config like network interfaces, video output ports etc.
 

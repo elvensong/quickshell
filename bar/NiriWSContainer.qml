@@ -2,13 +2,12 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Widgets
 import QtQuick
-import "../modules/Theme"
 import "../services"
 
 WrapperRectangle {
 	id: barCont
 
-	readonly property QtObject theme: ThemeManager.currentTheme || Theme
+	readonly property QtObject theme: ThemeManager.currentTheme
 	readonly property bool isNiri: Quickshell.env("NIRI_SOCKET") !== ""
 		|| (Quickshell.env("XDG_CURRENT_DESKTOP") || "").toLowerCase().indexOf("niri") !== -1
 	readonly property bool renamePromptOpen: false
@@ -156,7 +155,7 @@ WrapperRectangle {
 							anchors.centerIn: parent
 							text: workspaceButton.index
 							font.pixelSize: 12
-							font.family: "IBM Plex Mono"
+							font.family: theme.monoFont
 							font.weight: 700
 							color: workspaceButton.active ? barCont.theme.background : barCont.theme.primary
 						}

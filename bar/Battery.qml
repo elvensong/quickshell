@@ -3,7 +3,6 @@ import Quickshell.Services.UPower
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import "../modules/Theme"
 import "../services"
 
 
@@ -11,7 +10,7 @@ import "../services"
 Item {
     id: root
     required property QsWindow parentWindow
-    readonly property QtObject theme: ThemeManager.currentTheme || Theme
+    readonly property QtObject theme: ThemeManager.currentTheme
     width: parent ? parent.width - 6 : implicitWidth
     height: 40
     implicitWidth: batteryRow.implicitWidth + 18
@@ -35,7 +34,7 @@ Item {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                font.family: "Symbols Nerd Font"
+                font.family: theme.iconFont
                 font.pixelSize: 20
                 color: {
                     if (isCharging) return theme.accent
@@ -56,7 +55,7 @@ Item {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 font.pixelSize: 14
-                font.family: "IBM Plex Mono"
+                font.family: theme.monoFont
                 font.weight: 500
                 color: theme.foreground
                 text: isFullyCharged ? "F" : Math.round(battery.percentage * 100) + "%"

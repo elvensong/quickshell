@@ -1,11 +1,10 @@
 import QtQuick
-import "../modules/Theme"
 import "../services"
 
 Rectangle {
 	id: root
 
-	readonly property QtObject theme: ThemeManager.currentTheme || Theme
+	readonly property QtObject theme: ThemeManager.currentTheme
 	property string title: ""
 	property string volumeLabel: "Vol"
 	property var devices: []
@@ -95,7 +94,7 @@ Rectangle {
 				horizontalAlignment: Text.AlignRight
 				text: root.available ? root.volume + "%" : "--"
 				font.pixelSize: 12
-				font.family: "IBM Plex Mono"
+				font.family: theme.monoFont
 				color: theme.foreground
 			}
 		}

@@ -2,13 +2,12 @@ import Quickshell
 import QtQuick
 import QtQuick.Controls
 import Quickshell.Io
-import "../modules/Theme"
 import "../services"
 
 Item {
     id: root
 
-    readonly property QtObject theme: ThemeManager.currentTheme || Theme
+    readonly property QtObject theme: ThemeManager.currentTheme
     width: parent ? parent.width - 6 : 110
     height: 40
 
@@ -55,7 +54,7 @@ Item {
 
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        font.family: "Symbols Nerd Font"
+                        font.family: theme.iconFont
                         font.pixelSize: 18
                         color: theme.primary
                         text: ""
@@ -64,7 +63,7 @@ Item {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         font.pixelSize: 13
-                        font.family: "IBM Plex Mono"
+                        font.family: theme.monoFont
                         font.weight: 700
                         color: theme.foreground
                         text: systemMonitor.cpuText
@@ -125,7 +124,7 @@ Item {
 
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        font.family: "Symbols Nerd Font"
+                        font.family: theme.iconFont
                         font.pixelSize: 18
                         color: theme.accent
                         text: ""
@@ -134,7 +133,7 @@ Item {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         font.pixelSize: 13
-                        font.family: "IBM Plex Mono"
+                        font.family: theme.monoFont
                         font.weight: 700
                         color: theme.foreground
                         text: systemMonitor.memoryText

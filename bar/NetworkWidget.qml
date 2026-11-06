@@ -6,14 +6,13 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell.Io
 import "../components"
-import "../modules/Theme"
 import "../services"
 
 
 Item {
     id: root
     
-    readonly property QtObject theme: ThemeManager.currentTheme || Theme
+    readonly property QtObject theme: ThemeManager.currentTheme
     width: parent ? parent.width - 6 : 100
     height: 40
     

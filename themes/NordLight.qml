@@ -1,8 +1,8 @@
 pragma Singleton
-import QtQuick 2.15
+import QtQuick
 
-QtObject {
-    property string name: "Nord Light"
+BaseTheme {
+    name: "Nord Light"
 
     // Colors - Nord light palette
     readonly property color background:   "#ECEFF4" // snow storm – main background
@@ -20,24 +20,9 @@ QtObject {
     readonly property color surface:      "#FFFFFF" // cards, panels
     readonly property color shadow:       "#C8D0DD" // subtle outlines
 
-    readonly property string fontFamily: "Inter, Noto Sans, sans-serif"
-
     readonly property QtObject appTheme: QtObject {
         readonly property string doomEmacs: "doom-nord-light"
         readonly property string kittyThemeFile: "NordLight.conf"
         readonly property string rofiTheme: "/usr/share/rofi/themes/Arc.rasi"
-    }
-
-    readonly property QtObject wsContainer: QtObject {
-        property int radius: 40
-        property int borderWidth: 2
-    }
-
-    readonly property QtObject button: QtObject {
-        property int radius: 17
-        property int borderWidth: 1
-        property color background: primary
-        property color hoverBackground: hover
-        property color text: background
     }
 }

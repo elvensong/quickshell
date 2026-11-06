@@ -1,8 +1,8 @@
 pragma Singleton
-import QtQuick 2.15
+import QtQuick
 
-QtObject {
-    property string name: "Gruvbox Dark"
+BaseTheme {
+    name: "Gruvbox Dark"
 
     // Colors
     readonly property color background:   "#282828" // dark0 – main background
@@ -21,7 +21,6 @@ QtObject {
     readonly property color shadow:       "#1d2021" // dark alt – subtle outlines
 
     // Typography
-    readonly property string fontFamily: "Inter, Noto Sans, sans-serif"
 
     // Application theme names
     readonly property QtObject appTheme: QtObject {
@@ -31,16 +30,4 @@ QtObject {
     }
 
     // Component defaults
-    readonly property QtObject wsContainer: QtObject {
-        property int radius: 40
-        property int borderWidth: 2
-    }
-
-    readonly property QtObject button: QtObject {
-        property int radius: 17
-        property int borderWidth: 1
-        property color background: primary
-        property color hoverBackground: hover
-        property color text: foreground
-    }
 }

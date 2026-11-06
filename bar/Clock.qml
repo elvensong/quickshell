@@ -2,11 +2,10 @@ import Quickshell
 import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
-import "../modules/Theme"
 import "../services"
 
 WrapperRectangle {
-	readonly property QtObject theme: ThemeManager.currentTheme || Theme
+	readonly property QtObject theme: ThemeManager.currentTheme
 
 	property int fontSize
 	id: root
@@ -40,7 +39,7 @@ WrapperRectangle {
 			id: textClock
 			anchors.centerIn: parent
 			font.pixelSize: 15
-			font.family: "IBM Plex Mono"
+			font.family: theme.monoFont
 			color: theme.foreground
 			font.weight: 600
 			text: Qt.formatDateTime(clock.date, "ddd dd MMM  HH:mm")

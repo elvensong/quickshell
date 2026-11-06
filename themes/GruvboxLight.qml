@@ -1,8 +1,8 @@
 pragma Singleton
-import QtQuick 2.15
+import QtQuick
 
-QtObject {
-    property string name: "Gruvbox Light"
+BaseTheme {
+    name: "Gruvbox Light"
 
     // Base background color (light0)
     property color background:    "#fbf1c7" // light0 – main background#FBF1C7
@@ -46,8 +46,7 @@ QtObject {
     // Shadow or subtle outlines (gray alt)
     property color shadow:        "#928374" // gray – subtle outlines/shadows
 
-	property string fontFamily: "Inter"
-
+	fontFamily: "Inter"
 
     // Application theme names
     readonly property QtObject appTheme: QtObject {
@@ -56,7 +55,7 @@ QtObject {
         readonly property string rofiTheme: "/usr/share/rofi/themes/gruvbox-light.rasi"
     }
 
-	property QtObject wsContainer: QtObject {
+	wsContainer: QtObject {
 		property int radius: 17
 		property int borderWidth: 2
 	}

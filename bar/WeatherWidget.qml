@@ -1,13 +1,12 @@
 import QtQuick
 import QtQuick.Controls
 import Quickshell.Io
-import "../modules/Theme"
 import "../services"
 
 Item {
     id: root
 
-    readonly property QtObject theme: ThemeManager.currentTheme || Theme
+    readonly property QtObject theme: ThemeManager.currentTheme
     property var wifiInfo: null
     property var configuredLocations: {
         const weatherConfig = LoadConfig.config && LoadConfig.config.weather ? LoadConfig.config.weather : {}
@@ -333,7 +332,7 @@ Item {
                     anchors.centerIn: parent
                     text: root.weatherConditionIcon !== "" ? root.weatherConditionIcon : "󰔏"
                     font.pixelSize: 19
-                    font.family: "Symbols Nerd Font"
+                    font.family: theme.iconFont
                     color: root.weatherConditionIcon !== "" ? theme.accent : theme.primary
                 }
             }
@@ -348,7 +347,7 @@ Item {
                     height: 16
                     text: root.temperature !== "" ? root.temperature : root.status
                     font.pixelSize: 14
-                    font.family: "IBM Plex Mono"
+                    font.family: theme.monoFont
                     font.weight: 700
                     color: theme.foreground
                     elide: Text.ElideRight

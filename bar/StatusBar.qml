@@ -7,14 +7,13 @@ import Quickshell.Wayland
 import Quickshell.Widgets
 import Quickshell.Services.SystemTray
 import "../components"
-import "../modules/Theme"
 import "../services"
 
 
 PanelWindow	{
 	id: statusBar
 
-	readonly property QtObject theme: ThemeManager.currentTheme || Theme
+	readonly property QtObject theme: ThemeManager.currentTheme
 	readonly property string currentDesktop: (Quickshell.env("XDG_CURRENT_DESKTOP") || "").toLowerCase()
 	readonly property bool desktopIsNiri: currentDesktop.indexOf("niri") !== -1
 	readonly property bool desktopIsHyprland: currentDesktop.indexOf("hyprland") !== -1

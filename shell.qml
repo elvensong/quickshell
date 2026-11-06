@@ -9,7 +9,6 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Notifications
 import "bar"
-import "modules/Theme"
 import "popouts"
 import "services"
 
@@ -19,7 +18,7 @@ ShellRoot {
 		LoadConfig.loadConfig.running = true
 		Qt.application.iconTheme = "Papirus"
 	}
-	readonly property QtObject theme: ThemeManager.currentTheme || Theme
+	readonly property QtObject theme: ThemeManager.currentTheme
 
 	property bool controlPanelVisible: false
 	property bool themeDialogVisible: false
@@ -73,21 +72,21 @@ ShellRoot {
 
 				Rectangle {
 					anchors.fill: parent
-					anchors.topMargin: -Theme.popout.bottomRightRadius
+					anchors.topMargin: -theme.popout.bottomRightRadius
 					y: 6
 					color: theme.shadow
 					opacity: 0.18
-					radius: Theme.popout.bottomRightRadius + 4
+					radius: theme.popout.bottomRightRadius + 4
 				}
 
 				Rectangle {
 					anchors.fill: parent
 					anchors.margins: 1
-					anchors.topMargin: -Theme.popout.bottomRightRadius
+					anchors.topMargin: -theme.popout.bottomRightRadius
 					color: theme.surface
 					border.color: theme.border
 					border.width: 1
-					radius: Theme.popout.bottomRightRadius
+					radius: theme.popout.bottomRightRadius
 				}
 
 				Rectangle {
@@ -157,7 +156,7 @@ ShellRoot {
 							anchors.horizontalCenter: parent.horizontalCenter
 							text: Qt.formatDateTime(controlPanelClock.date, "hh:mm")
 							font.pixelSize: 28
-							font.family: "IBM Plex Mono"
+							font.family: theme.monoFont
 							font.weight: 600
 							color: theme.foreground
 						}
@@ -249,7 +248,7 @@ ShellRoot {
 								anchors.centerIn: parent
 								text: themeToggleSwitch.checked ? "☾" : "☀"
 								font.pixelSize: 20
-								font.family: "Symbols Nerd Font"
+								font.family: theme.iconFont
 								color: themeToggleSwitch.checked ? theme.background : theme.warning
 							}
 
@@ -689,7 +688,7 @@ ShellRoot {
 								anchors.centerIn: parent
 								text: VpnStatus.vpnInfo.status === "connected" ? "" : ""
 								font.pixelSize: 28
-								font.family: "Symbols Nerd Font"
+								font.family: theme.iconFont
 								color: VpnStatus.vpnInfo.status === "connected" ? theme.primary : theme.textDisabled
 							}
 						}
@@ -737,12 +736,12 @@ ShellRoot {
 							Row {
 								anchors.centerIn: parent
 								spacing: 8
-								Text { anchors.verticalCenter: parent.verticalCenter; text: "󰌗"; font.pixelSize: 18; font.family: "Symbols Nerd Font"; color: theme.accent }
+								Text { anchors.verticalCenter: parent.verticalCenter; text: "󰌗"; font.pixelSize: 18; font.family: theme.iconFont; color: theme.accent }
 								Column {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Protocol"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: VpnStatus.vpnInfo.protocol !== "" ? VpnStatus.vpnInfo.protocol : "--"; font.pixelSize: 15; font.family: "IBM Plex Mono"; font.weight: 600; color: theme.foreground }
+									Text { text: VpnStatus.vpnInfo.protocol !== "" ? VpnStatus.vpnInfo.protocol : "--"; font.pixelSize: 15; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -758,12 +757,12 @@ ShellRoot {
 							Row {
 								anchors.centerIn: parent
 								spacing: 8
-								Text { anchors.verticalCenter: parent.verticalCenter; text: "󰩟"; font.pixelSize: 18; font.family: "Symbols Nerd Font"; color: theme.accent }
+								Text { anchors.verticalCenter: parent.verticalCenter; text: "󰩟"; font.pixelSize: 18; font.family: theme.iconFont; color: theme.accent }
 								Column {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "IP"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: VpnStatus.vpnInfo.ip !== "" ? VpnStatus.vpnInfo.ip : "--"; font.pixelSize: 15; font.family: "IBM Plex Mono"; font.weight: 600; color: theme.foreground }
+									Text { text: VpnStatus.vpnInfo.ip !== "" ? VpnStatus.vpnInfo.ip : "--"; font.pixelSize: 15; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -779,12 +778,12 @@ ShellRoot {
 							Row {
 								anchors.centerIn: parent
 								spacing: 8
-								Text { anchors.verticalCenter: parent.verticalCenter; text: "󰇖"; font.pixelSize: 18; font.family: "Symbols Nerd Font"; color: theme.accent }
+								Text { anchors.verticalCenter: parent.verticalCenter; text: "󰇖"; font.pixelSize: 18; font.family: theme.iconFont; color: theme.accent }
 								Column {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "DNS"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: VpnStatus.vpnInfo.dns !== "" ? VpnStatus.vpnInfo.dns : "--"; font.pixelSize: 13; font.family: "IBM Plex Mono"; font.weight: 600; color: theme.foreground }
+									Text { text: VpnStatus.vpnInfo.dns !== "" ? VpnStatus.vpnInfo.dns : "--"; font.pixelSize: 13; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -800,12 +799,12 @@ ShellRoot {
 							Row {
 								anchors.centerIn: parent
 								spacing: 8
-								Text { anchors.verticalCenter: parent.verticalCenter; text: "󰓅"; font.pixelSize: 18; font.family: "Symbols Nerd Font"; color: theme.accent }
+								Text { anchors.verticalCenter: parent.verticalCenter; text: "󰓅"; font.pixelSize: 18; font.family: theme.iconFont; color: theme.accent }
 								Column {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Throughput"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: VpnStatus.vpnInfo.throughput !== "" ? VpnStatus.vpnInfo.throughput : "--"; font.pixelSize: 13; font.family: "IBM Plex Mono"; font.weight: 600; color: theme.foreground }
+									Text { text: VpnStatus.vpnInfo.throughput !== "" ? VpnStatus.vpnInfo.throughput : "--"; font.pixelSize: 13; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -889,7 +888,7 @@ ShellRoot {
 								anchors.centerIn: parent
 								text: AudioStatus.outputIcon()
 								font.pixelSize: 30
-								font.family: "Symbols Nerd Font"
+								font.family: theme.iconFont
 								color: AudioStatus.outputEnabled ? theme.primary : theme.textDisabled
 							}
 						}
@@ -984,7 +983,7 @@ ShellRoot {
 								anchors.centerIn: parent
 								text: statusBarWidget.weatherConditionIcon
 								font.pixelSize: 30
-								font.family: "Symbols Nerd Font"
+								font.family: theme.iconFont
 								color: theme.primary
 							}
 						}
@@ -1023,7 +1022,7 @@ ShellRoot {
 							id: weatherTemperatureText
 							text: statusBarWidget.weatherTemperature
 							font.pixelSize: 42
-							font.family: "IBM Plex Mono"
+							font.family: theme.monoFont
 							font.weight: 600
 							color: theme.foreground
 						}
@@ -1037,7 +1036,7 @@ ShellRoot {
 								width: parent.width
 								text: "Apparent " + statusBarWidget.weatherFeelsLike
 								font.pixelSize: 14
-								font.family: "IBM Plex Mono"
+								font.family: theme.monoFont
 								color: theme.foreground
 								elide: Text.ElideRight
 							}
@@ -1076,7 +1075,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									text: ""
 									font.pixelSize: 18
-									font.family: "Symbols Nerd Font"
+									font.family: theme.iconFont
 									color: theme.accent
 								}
 
@@ -1084,7 +1083,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Humidity"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusBarWidget.weatherHumidity; font.pixelSize: 16; font.family: "IBM Plex Mono"; font.weight: 600; color: theme.foreground }
+									Text { text: statusBarWidget.weatherHumidity; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1105,7 +1104,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									text: statusBarWidget.weatherIsRaining === "Yes" ? "󰖖" : "󰖕"
 									font.pixelSize: 18
-									font.family: "Symbols Nerd Font"
+									font.family: theme.iconFont
 									color: statusBarWidget.weatherIsRaining === "Yes" ? theme.primary : theme.accent
 								}
 
@@ -1113,7 +1112,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Rain"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusBarWidget.weatherRain; font.pixelSize: 16; font.family: "IBM Plex Mono"; font.weight: 600; color: theme.foreground }
+									Text { text: statusBarWidget.weatherRain; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1134,7 +1133,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									text: ""
 									font.pixelSize: 18
-									font.family: "Symbols Nerd Font"
+									font.family: theme.iconFont
 									color: theme.accent
 								}
 
@@ -1142,7 +1141,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Clouds"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusBarWidget.weatherCloudCover; font.pixelSize: 16; font.family: "IBM Plex Mono"; font.weight: 600; color: theme.foreground }
+									Text { text: statusBarWidget.weatherCloudCover; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1163,7 +1162,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									text: "󰖝"
 									font.pixelSize: 18
-									font.family: "Symbols Nerd Font"
+									font.family: theme.iconFont
 									color: theme.accent
 								}
 
@@ -1171,7 +1170,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Wind"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusBarWidget.weatherWindSpeed; font.pixelSize: 16; font.family: "IBM Plex Mono"; font.weight: 600; color: theme.foreground }
+									Text { text: statusBarWidget.weatherWindSpeed; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1245,7 +1244,7 @@ ShellRoot {
 									anchors.horizontalCenter: parent.horizontalCenter
 									text: calendarPopoutContent.displayedDate.getDate()
 									font.pixelSize: 24
-									font.family: "IBM Plex Mono"
+									font.family: theme.monoFont
 									font.weight: 700
 									color: theme.primary
 								}
@@ -1294,7 +1293,7 @@ ShellRoot {
 								anchors.centerIn: parent
 								text: "󰅁"
 								font.pixelSize: 16
-								font.family: "Symbols Nerd Font"
+								font.family: theme.iconFont
 								color: theme.foreground
 							}
 
@@ -1318,7 +1317,7 @@ ShellRoot {
 								anchors.centerIn: parent
 								text: calendarPopoutContent.monthName() + " " + calendarPopoutContent.displayedDate.getFullYear()
 								font.pixelSize: 14
-								font.family: "IBM Plex Mono"
+								font.family: theme.monoFont
 								font.weight: 600
 								color: theme.foreground
 							}
@@ -1336,7 +1335,7 @@ ShellRoot {
 								anchors.centerIn: parent
 								text: "󰅂"
 								font.pixelSize: 16
-								font.family: "Symbols Nerd Font"
+								font.family: theme.iconFont
 								color: theme.foreground
 							}
 
@@ -1385,7 +1384,7 @@ ShellRoot {
 								anchors.centerIn: parent
 								text: model.day
 								font.pixelSize: 13
-								font.family: "IBM Plex Mono"
+								font.family: theme.monoFont
 								font.weight: isToday ? 700 : 500
 								color: isToday ? theme.background : (isCurrentMonth ? theme.foreground : theme.textDisabled)
 							}
@@ -1424,7 +1423,7 @@ ShellRoot {
 								anchors.centerIn: parent
 								text: "⏻"
 								font.pixelSize: 28
-								font.family: "Symbols Nerd Font"
+								font.family: theme.iconFont
 								color: theme.negative
 							}
 						}
@@ -1477,7 +1476,7 @@ ShellRoot {
 							Column {
 								anchors.centerIn: parent
 								spacing: 6
-								Text { anchors.horizontalCenter: parent.horizontalCenter; text: "⭘"; font.pixelSize: 26; font.family: "Symbols Nerd Font"; color: theme.negative }
+								Text { anchors.horizontalCenter: parent.horizontalCenter; text: "⭘"; font.pixelSize: 26; font.family: theme.iconFont; color: theme.negative }
 								Text { anchors.horizontalCenter: parent.horizontalCenter; text: "Shutdown"; font.pixelSize: 12; font.family: theme.fontFamily; color: theme.foreground }
 							}
 						}
@@ -1502,7 +1501,7 @@ ShellRoot {
 							Column {
 								anchors.centerIn: parent
 								spacing: 6
-								Text { anchors.horizontalCenter: parent.horizontalCenter; text: "󰜉"; font.pixelSize: 26; font.family: "Symbols Nerd Font"; color: theme.accent }
+								Text { anchors.horizontalCenter: parent.horizontalCenter; text: "󰜉"; font.pixelSize: 26; font.family: theme.iconFont; color: theme.accent }
 								Text { anchors.horizontalCenter: parent.horizontalCenter; text: "Reboot"; font.pixelSize: 12; font.family: theme.fontFamily; color: theme.foreground }
 							}
 						}
@@ -1527,7 +1526,7 @@ ShellRoot {
 							Column {
 								anchors.centerIn: parent
 								spacing: 6
-								Text { anchors.horizontalCenter: parent.horizontalCenter; text: "⏾"; font.pixelSize: 26; font.family: "Symbols Nerd Font"; color: theme.warning }
+								Text { anchors.horizontalCenter: parent.horizontalCenter; text: "⏾"; font.pixelSize: 26; font.family: theme.iconFont; color: theme.warning }
 								Text { anchors.horizontalCenter: parent.horizontalCenter; text: "Suspend"; font.pixelSize: 12; font.family: theme.fontFamily; color: theme.foreground }
 							}
 						}
@@ -1569,7 +1568,7 @@ ShellRoot {
 								anchors.centerIn: parent
 								text: statusPanel.wifi.ip !== "" ? "󰖩" : "󰖪"
 								font.pixelSize: 30
-								font.family: "Symbols Nerd Font"
+								font.family: theme.iconFont
 								color: statusPanel.wifi.ip !== "" ? theme.accent : theme.textDisabled
 							}
 						}
@@ -1616,7 +1615,7 @@ ShellRoot {
 								anchors.verticalCenter: parent.verticalCenter
 								text: "󰩟"
 								font.pixelSize: 20
-								font.family: "Symbols Nerd Font"
+								font.family: theme.iconFont
 								color: theme.primary
 							}
 
@@ -1627,7 +1626,7 @@ ShellRoot {
 								Text {
 									text: statusPanel.wifi.ip !== "" ? statusPanel.wifi.ip : "--"
 									font.pixelSize: 18
-									font.family: "IBM Plex Mono"
+									font.family: theme.monoFont
 									font.weight: 600
 									color: theme.foreground
 								}
@@ -1657,7 +1656,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									text: "󰈀"
 									font.pixelSize: 18
-									font.family: "Symbols Nerd Font"
+									font.family: theme.iconFont
 									color: theme.accent
 								}
 
@@ -1665,7 +1664,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Interface"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusPanel.wifi.interfaceName !== "" ? statusPanel.wifi.interfaceName : "--"; font.pixelSize: 15; font.family: "IBM Plex Mono"; font.weight: 600; color: theme.foreground }
+									Text { text: statusPanel.wifi.interfaceName !== "" ? statusPanel.wifi.interfaceName : "--"; font.pixelSize: 15; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1686,7 +1685,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									text: "󰤨"
 									font.pixelSize: 18
-									font.family: "Symbols Nerd Font"
+									font.family: theme.iconFont
 									color: theme.accent
 								}
 
@@ -1694,7 +1693,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Signal"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusPanel.wifi.signalStrength > 0 ? statusPanel.wifi.signalStrength + "%" : "--"; font.pixelSize: 16; font.family: "IBM Plex Mono"; font.weight: 600; color: theme.foreground }
+									Text { text: statusPanel.wifi.signalStrength > 0 ? statusPanel.wifi.signalStrength + "%" : "--"; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1715,7 +1714,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									text: "󰓅"
 									font.pixelSize: 18
-									font.family: "Symbols Nerd Font"
+									font.family: theme.iconFont
 									color: theme.accent
 								}
 
@@ -1723,7 +1722,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Speed"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusPanel.wifi.speed > 0 ? statusPanel.wifi.speed + " Mb/s" : "--"; font.pixelSize: 16; font.family: "IBM Plex Mono"; font.weight: 600; color: theme.foreground }
+									Text { text: statusPanel.wifi.speed > 0 ? statusPanel.wifi.speed + " Mb/s" : "--"; font.pixelSize: 16; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1744,7 +1743,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									text: "󰌘"
 									font.pixelSize: 18
-									font.family: "Symbols Nerd Font"
+									font.family: theme.iconFont
 									color: theme.accent
 								}
 
@@ -1752,7 +1751,7 @@ ShellRoot {
 									anchors.verticalCenter: parent.verticalCenter
 									spacing: 1
 									Text { text: "Gateway"; font.pixelSize: 11; font.family: theme.fontFamily; color: theme.textDisabled }
-									Text { text: statusPanel.wifi.gateway !== "" ? statusPanel.wifi.gateway : "--"; font.pixelSize: 14; font.family: "IBM Plex Mono"; font.weight: 600; color: theme.foreground }
+									Text { text: statusPanel.wifi.gateway !== "" ? statusPanel.wifi.gateway : "--"; font.pixelSize: 14; font.family: theme.monoFont; font.weight: 600; color: theme.foreground }
 								}
 							}
 						}
@@ -1830,7 +1829,7 @@ ShellRoot {
 			id: notiDelegate
 			Item {
 				id: notiDelegateItem
-				readonly property QtObject theme: ThemeManager.currentTheme || Theme
+				readonly property QtObject theme: ThemeManager.currentTheme
 				readonly property bool actionable: !!notiItem
 				property bool hovered: notiMouseArea.containsMouse
 
@@ -1935,7 +1934,7 @@ ShellRoot {
 											anchors.centerIn: parent
 											text: "󰂚"
 											font.pixelSize: 16
-											font.family: "Symbols Nerd Font"
+											font.family: theme.iconFont
 											color: theme.accent
 										}
 									}
@@ -2107,7 +2106,7 @@ ShellRoot {
 									anchors.centerIn: parent
 									text: "󰂚"
 									font.pixelSize: 16
-									font.family: "Symbols Nerd Font"
+									font.family: theme.iconFont
 									color: theme.accent
 								}
 							}
@@ -2144,7 +2143,7 @@ ShellRoot {
 								contentItem: Text {
 									text: "󰆴"
 									font.pixelSize: 16
-									font.family: "Symbols Nerd Font"
+									font.family: theme.iconFont
 									horizontalAlignment: Text.AlignHCenter
 									verticalAlignment: Text.AlignVCenter
 									color: clearNotificationsBtn.hovered ? theme.negative : theme.textDisabled

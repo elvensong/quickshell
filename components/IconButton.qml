@@ -1,14 +1,13 @@
 // MyControls/Icon/IconButton.qml
 import QtQuick
 import QtQuick.Controls
-import "../modules/Theme"
 import "../services"
 
 Rectangle {
     id: root
 	required property string icon
 
-	readonly property QtObject theme: ThemeManager.currentTheme || Theme
+	readonly property QtObject theme: ThemeManager.currentTheme
 
     // === Public API: Customizable from outside ===
     property string actionType
@@ -17,7 +16,7 @@ Rectangle {
 	property string text
 	property real offsetX: 0
 	property int acceptedButtons: Qt.LeftButton
-    property string fontFamily: "Symbols Nerd Font"
+    property string fontFamily: theme.iconFont
     property color iconColor: theme.primary
     property color hoverColor: theme.hover
     signal clicked()

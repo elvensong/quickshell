@@ -1,13 +1,12 @@
 import QtQuick
-import "../modules/Theme"
 import "../services"
 
 Rectangle {
 	id: root
 
-	readonly property QtObject theme: ThemeManager.currentTheme || Theme
-	readonly property real expandedWidth: contents.implicitWidth + Theme.popout.padding * 2
-	readonly property real expandedHeight: contents.implicitHeight + Theme.popout.padding * 2
+	readonly property QtObject theme: ThemeManager.currentTheme
+	readonly property real expandedWidth: contents.implicitWidth + theme.popout.padding * 2
+	readonly property real expandedHeight: contents.implicitHeight + theme.popout.padding * 2
 	property bool showing: false
 	property bool _pendingHide: false
 	property string edge: "left"
@@ -22,11 +21,11 @@ Rectangle {
 	width: expandedWidth
 	height: edge === "top" ? (showing ? expandedHeight : 0) : expandedHeight
 	topLeftRadius: 0
-	topRightRadius: edge === "top" ? 0 : Theme.popout.topRightRadius
-	bottomLeftRadius: edge === "top" ? Theme.popout.bottomRightRadius : 0
-	bottomRightRadius: Theme.popout.bottomRightRadius
+	topRightRadius: edge === "top" ? 0 : theme.popout.topRightRadius
+	bottomLeftRadius: edge === "top" ? theme.popout.bottomRightRadius : 0
+	bottomRightRadius: theme.popout.bottomRightRadius
 	color: theme.background
-	border.width: Theme.popout.borderWidth
+	border.width: theme.popout.borderWidth
 	border.color: theme.border
 	clip: edge === "top"
 	visible: edge !== "top" || showing || height > 0.5
@@ -76,10 +75,10 @@ Rectangle {
 
 	Item {
 		id: contentHost
-		x: Theme.popout.padding
-		y: edge === "top" && !root.showing ? -root.expandedHeight : Theme.popout.padding
-		width: Math.max(0, root.width - Theme.popout.padding * 2)
-		height: Math.max(0, root.height - Theme.popout.padding * 2)
+		x: theme.popout.padding
+		y: edge === "top" && !root.showing ? -root.expandedHeight : theme.popout.padding
+		width: Math.max(0, root.width - theme.popout.padding * 2)
+		height: Math.max(0, root.height - theme.popout.padding * 2)
 		clip: edge === "top"
 		opacity: edge === "top" && root.expandedHeight > 0
 			? Math.min(1, root.height / root.expandedHeight)

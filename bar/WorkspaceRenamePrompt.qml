@@ -2,13 +2,12 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell.Io
 import "../components"
-import "../modules/Theme"
 import "../services"
 
 Rectangle {
 	id: root
 
-	readonly property QtObject theme: ThemeManager.currentTheme || Theme
+	readonly property QtObject theme: ThemeManager.currentTheme
 	property bool open: false
 	property int workspaceId: -1
 	property string workspaceName: ""
@@ -120,7 +119,7 @@ Rectangle {
 			anchors.verticalCenter: parent.verticalCenter
 			text: "󰏫"
 			font.pixelSize: 16
-			font.family: "Symbols Nerd Font"
+			font.family: theme.iconFont
 			color: theme.primary
 		}
 

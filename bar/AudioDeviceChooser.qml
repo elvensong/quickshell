@@ -1,12 +1,11 @@
 import Quickshell
 import QtQuick
-import "../modules/Theme"
 import "../services"
 
 Item {
 	id: root
 
-	readonly property QtObject theme: ThemeManager.currentTheme || Theme
+	readonly property QtObject theme: ThemeManager.currentTheme
 	readonly property var currentDevice: {
 		if (!devices || currentName === "") return null
 		for (let i = 0; i < devices.length; i++) {
@@ -61,7 +60,7 @@ Item {
 				anchors.verticalCenter: parent.verticalCenter
 				text: root.expanded ? "^" : "v"
 				font.pixelSize: 13
-				font.family: "IBM Plex Mono"
+				font.family: theme.monoFont
 				font.weight: 700
 				color: theme.textDisabled
 			}

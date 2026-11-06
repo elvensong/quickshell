@@ -1,8 +1,8 @@
 pragma Singleton
-import QtQuick 2.15
+import QtQuick
 
-QtObject {
-    property string name: "Nord Dark"
+BaseTheme {
+    name: "Nord Dark"
 
     // Colors - Nord dark palette
     readonly property color background:   "#2E3440" // nord0 – main background
@@ -20,24 +20,9 @@ QtObject {
     readonly property color surface:      "#3B4252" // nord3 – cards, panels
     readonly property color shadow:       "#242933" // darker nord0 – subtle outlines
 
-    readonly property string fontFamily: "Inter, Noto Sans, sans-serif"
-
     readonly property QtObject appTheme: QtObject {
         readonly property string doomEmacs: "doom-nord"
         readonly property string kittyThemeFile: "NordDark.conf"
         readonly property string rofiTheme: "/usr/share/rofi/themes/Arc-Dark.rasi"
-    }
-
-    readonly property QtObject wsContainer: QtObject {
-        property int radius: 40
-        property int borderWidth: 2
-    }
-
-    readonly property QtObject button: QtObject {
-        property int radius: 17
-        property int borderWidth: 1
-        property color background: primary
-        property color hoverBackground: hover
-        property color text: background
     }
 }

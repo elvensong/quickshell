@@ -2,13 +2,12 @@ import Quickshell
 import Quickshell.Widgets
 import QtQuick
 import QtQuick.Controls
-import "../modules/Theme"
 import "../services"
 
 Item {
 	id: root
 
-	readonly property QtObject theme: ThemeManager.currentTheme || Theme
+	readonly property QtObject theme: ThemeManager.currentTheme
 	width: parent ? parent.width - 6 : 110
 	height: 40
 
@@ -41,7 +40,7 @@ Item {
 
 				Text {
 					anchors.verticalCenter: parent.verticalCenter
-					font.family: "Symbols Nerd Font"
+					font.family: theme.iconFont
 					font.pixelSize: 20
 					color: AudioStatus.outputEnabled ? theme.primary : theme.textDisabled
 					text: AudioStatus.outputIcon()
@@ -51,7 +50,7 @@ Item {
 					anchors.verticalCenter: parent.verticalCenter
 					horizontalAlignment: Text.AlignHCenter
 					font.pixelSize: 13
-					font.family: "IBM Plex Mono"
+					font.family: theme.monoFont
 					font.weight: 500
 					color: theme.foreground
 					text: AudioStatus.hasOutput ? AudioStatus.outputVolume + "%" : "--"
@@ -64,7 +63,7 @@ Item {
 
 				Text {
 					anchors.verticalCenter: parent.verticalCenter
-					font.family: "Symbols Nerd Font"
+					font.family: theme.iconFont
 					font.pixelSize: 20
 					color: AudioStatus.inputEnabled ? theme.accent : theme.textDisabled
 					text: AudioStatus.inputIcon()
@@ -74,7 +73,7 @@ Item {
 					anchors.verticalCenter: parent.verticalCenter
 					horizontalAlignment: Text.AlignHCenter
 					font.pixelSize: 13
-					font.family: "IBM Plex Mono"
+					font.family: theme.monoFont
 					font.weight: 500
 					color: theme.foreground
 					text: AudioStatus.hasInput ? (AudioStatus.inputEnabled ? "ON" : "OFF") : "--"

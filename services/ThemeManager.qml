@@ -1,7 +1,6 @@
 pragma Singleton
 import QtQuick
 import Quickshell.Io
-import "../modules/Theme"
 import "../themes"
 
 Item {

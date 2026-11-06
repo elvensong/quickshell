@@ -5,12 +5,11 @@ import QtQuick.Layouts
 import QtQml
 import QtQuick
 import "../components"
-import "../modules/Theme"
 import "../services"
 
 WrapperRectangle {
 	id: barCont
-	readonly property QtObject theme: ThemeManager.currentTheme || Theme
+	readonly property QtObject theme: ThemeManager.currentTheme
 	readonly property int activeWorkspaceId: Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : -1
 	readonly property bool renamePromptOpen: workspaceRenamePrompt.open
 	radius: theme.wsContainer.radius
@@ -148,7 +147,7 @@ WrapperRectangle {
 							anchors.centerIn: parent
 							text: workspaceButton.index
 							font.pixelSize: 12
-							font.family: "IBM Plex Mono"
+							font.family: theme.monoFont
 							font.weight: 700
 							color: workspaceButton.active ? barCont.theme.background : barCont.theme.primary
 						}

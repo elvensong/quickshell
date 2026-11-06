@@ -1,11 +1,10 @@
 import QtQuick
-import "../modules/Theme"
 import "../services"
 
 Item {
 	id: root
 
-	readonly property QtObject theme: ThemeManager.currentTheme || Theme
+	readonly property QtObject theme: ThemeManager.currentTheme
 	property bool checked: false
 	property color accentColor: theme.primary
 

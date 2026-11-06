@@ -2,14 +2,13 @@ import Quickshell
 import Quickshell.Services.SystemTray
 import QtQuick
 import QtQuick.Controls
-import "../modules/Theme"
 import "../services"
 
 
 Item {
     id: root
     required property QsWindow parentWindow
-    readonly property QtObject theme: ThemeManager.currentTheme || Theme
+    readonly property QtObject theme: ThemeManager.currentTheme
     readonly property int trayIconSize: 22
     readonly property int trayButtonSize: 32
     readonly property int trayPadding: 4
