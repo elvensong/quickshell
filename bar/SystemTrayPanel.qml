@@ -1,6 +1,7 @@
 import Quickshell
 import Quickshell.Services.SystemTray
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Controls
 import "../components"
 import "../services"
@@ -72,6 +73,14 @@ Item {
                     source: modelData.icon
                     sourceSize.width: root.trayIconSize
                     sourceSize.height: root.trayIconSize
+                    // Symbolic icons (e.g. fcitx5's keyboard) are drawn dark grey; tint them to the text colour so
+                    // they stay visible on dark themes. Full-colour app icons are left alone.
+                    layer.enabled: modelData.icon.indexOf("-symbolic") !== -1
+                    layer.effect: MultiEffect {
+                        brightness: 1.0
+                        colorization: 1.0
+                        colorizationColor: theme.foreground
+                    }
 
                     Behavior on opacity {
                         NumberAnimation {

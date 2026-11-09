@@ -1,4 +1,6 @@
 //@ pragma UseQApplication
+//@ pragma IconTheme Papirus
+// IconTheme is a pragma so it applies before anything loads; setting Qt.application.iconTheme later raced tray icons
 
 import QtQuick
 import Quickshell
@@ -15,7 +17,6 @@ ShellRoot {
 
 	Component.onCompleted: {
 		LoadConfig.loadConfig.running = true
-		Qt.application.iconTheme = "Papirus"
 	}
 
 	IpcHandler {
