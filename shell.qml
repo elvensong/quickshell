@@ -9,6 +9,10 @@ import "popouts"
 import "services"
 
 ShellRoot {
+	// Bar, its popouts and the control panel must share an output. Unpinned layer windows land on whichever
+	// monitor is focused when they're (re)created, which splits them apart after a hot reload.
+	readonly property var mainScreen: Quickshell.screens[0]
+
 	Component.onCompleted: {
 		LoadConfig.loadConfig.running = true
 		Qt.application.iconTheme = "Papirus"
@@ -27,6 +31,7 @@ ShellRoot {
 	}
 
 	ControlPanel {
+		screen: mainScreen
 		onWallpaperRequested: wallpaperPicker.shown = !wallpaperPicker.shown
 	}
 
@@ -47,6 +52,7 @@ ShellRoot {
 	// Transparent overlay under the bar that hosts the popouts; its input mask follows the open popout.
 	PanelWindow {
 		id: statusPanel
+		screen: mainScreen
 		exclusiveZone: 0
 		color: "transparent"
 		implicitHeight: 430
@@ -69,6 +75,7 @@ ShellRoot {
 
 		StatusBar {
 			id: statusBarWidget
+			screen: mainScreen
 
 			function popoutForAction(actionType) {
 				const popout = ({

@@ -6,6 +6,9 @@ import "../services"
 
 // Clock, light/dark switch and theme picker that slides down when the pointer touches the top edge.
 Scope {
+	id: controlPanelScope
+	// Output for both windows; null lets the compositor pick
+	property var screen: null
 	readonly property QtObject theme: ThemeManager.currentTheme
 	property bool controlPanelVisible: false
 	property bool themeDialogVisible: false
@@ -13,7 +16,7 @@ Scope {
 
 	Timer {
 		id: controlPanelHideTimer
-		interval: 100
+		interval: 250
 		onTriggered: {
 			if (!controlPanelHoverArea.containsMouse && !controlPanelHoverHandler.hovered) {
 				controlPanelVisible = false
@@ -23,8 +26,10 @@ Scope {
 
 	PanelWindow {
 		id: controlPanel
+		screen: controlPanelScope.screen
 		WlrLayershell.layer: WlrLayer.Overlay
-		exclusiveZone: 0
+		// Drop from the very top edge, over the bar, instead of below the bar's reserved space
+		exclusionMode: ExclusionMode.Ignore
 		color: "transparent"
 		implicitHeight: 118
 		implicitWidth: controlPanelRow.implicitWidth + (screen.width * 0.02)
@@ -34,7 +39,7 @@ Scope {
 
 		Behavior on reveal {
 			NumberAnimation {
-				duration: 450
+				duration: 700
 				easing.type: Easing.InOutCubic
 			}
 		}
@@ -433,10 +438,12 @@ Scope {
 
 	PanelWindow {
 		id: controlPanelHoverArea
+		screen: controlPanelScope.screen
 		WlrLayershell.layer: WlrLayer.Overlay
-		exclusiveZone: 0
+		// Trigger strip on the top screen edge (the gap above the floating bar)
+		exclusionMode: ExclusionMode.Ignore
 		color: "transparent"
-		implicitHeight: 5
+		implicitHeight: 8
 		implicitWidth: controlPanel.implicitWidth
 		property bool containsMouse: topEdgeHover.containsMouse
 
