@@ -1,220 +1,257 @@
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Layouts
+import Quickshell
 import Quickshell.Services.Notifications
 import "../services"
 
+// One notification. Body click runs the app's default action; ✕ dismisses (toast: just hides the popup).
 Item {
-	id: notiDelegateItem
+	id: card
+
 	readonly property QtObject theme: ThemeManager.currentTheme
-	readonly property bool actionable: !!notiItem
-	property bool hovered: notiMouseArea.containsMouse
+	required property Notification notification
+	property bool toast: false
+	property bool expanded: false
+	readonly property bool hovered: hover.hovered
+	readonly property bool critical: !!notification && notification.urgency === NotificationUrgency.Critical
+	readonly property bool low: !!notification && notification.urgency === NotificationUrgency.Low
+	readonly property color stripeColor: critical ? theme.negative : theme.accent
+	readonly property int timeoutMs: toast && notification ? Notifications.toastTimeoutMs(notification) : 0
+	readonly property string iconSource: {
+		if (!notification) return ""
+		if (notification.image) return notification.image
+		return notification.appIcon ? Quickshell.iconPath(notification.appIcon, true) : ""
+	}
+	// 1 → 0 over the toast timeout; drives the progress bar
+	property real remaining: 1
 
-	required property Notification modelData
-	readonly property Notification notiItem: modelData
-	/* required property string title */
-	/* required property string body */
-	width: ListView.view ? ListView.view.width : 0
+	implicitHeight: frame.height
 
-	implicitHeight: cardShell.implicitHeight + 4
-
-	Timer {
-		id: notiTimeout
-		interval: notiItem && notiItem.expireTimeout > 0 ? notiItem.expireTimeout : 30000
-		running: notiItem && notiItem.expireTimeout !== 0
-		repeat: false
-		onTriggered: {
-			if (!notiItem) return
-			notiItem.expire()
-		}
+	HoverHandler {
+		id: hover
 	}
 
-	MouseArea {
-		id: notiMouseArea
-		anchors.fill: parent
-		hoverEnabled: true
-		cursorShape: Qt.PointingHandCursor
-
-		onClicked: {
-			if (!notiItem) {
-				console.error("Error: notiItem is null or undefined")
-				return
-			}
-			
-			notiItem.dismiss()
-		}
+	NumberAnimation {
+		target: card
+		property: "remaining"
+		to: 0
+		duration: card.timeoutMs
+		running: card.timeoutMs > 0
+		paused: running && (card.hovered || Notifications.userIdle)
+		onFinished: Notifications.removeToast(card.notification)
 	}
 
-	Item {
-		id: cardShell
-		anchors.fill: parent
-		anchors.margins: 2
-		implicitHeight: cardFrame.implicitHeight + 2
+	Rectangle {
+		id: frame
+		width: parent.width
+		height: content.implicitHeight + 24
+		radius: 14
+		clip: true
+		opacity: card.low && !card.hovered ? 0.85 : 1
+		color: card.critical
+			? Qt.tint(theme.background, Qt.rgba(theme.negative.r, theme.negative.g, theme.negative.b, 0.12))
+			: card.hovered ? theme.hover : theme.background
+		border.width: 1
+		border.color: card.critical ? theme.negative : card.hovered ? theme.accent : theme.border
 
-		Rectangle {
-			anchors.fill: cardFrame
-			anchors.topMargin: 6
-			anchors.leftMargin: 8
-			color: theme.shadow
-			opacity: notiDelegateItem.hovered ? 0.24 : 0.14
-			radius: 22
+		Behavior on color {
+			ColorAnimation { duration: 120 }
 		}
 
 		Rectangle {
-			id: cardFrame
-			width: parent.width - 8
-			implicitHeight: cardContent.implicitHeight + 28
-			anchors.horizontalCenter: parent.horizontalCenter
-			color: notiDelegateItem.hovered ? theme.hover : theme.background
-			border.color: notiDelegateItem.hovered ? theme.accent : theme.border
-			border.width: 1
-			radius: 18
+			visible: !card.low
+			x: 6
+			y: 12
+			width: 4
+			height: parent.height - 24
+			radius: 2
+			color: card.stripeColor
+		}
+
+		MouseArea {
+			anchors.fill: parent
+			cursorShape: Qt.PointingHandCursor
+			onClicked: if (card.notification) Notifications.activate(card.notification)
+		}
+
+		Row {
+			id: content
+			x: 18
+			y: 12
+			width: parent.width - 30
+			spacing: 10
 
 			Rectangle {
-				width: 6
-				radius: 3
-				anchors.left: parent.left
-				anchors.leftMargin: 10
-				anchors.top: parent.top
-				anchors.bottom: parent.bottom
-				anchors.topMargin: 12
-				anchors.bottomMargin: 12
-				color: theme.accent
-				opacity: notiDelegateItem.hovered ? 0.9 : 0.7
+				width: 36
+				height: 36
+				radius: 10
+				color: theme.surface
+
+				Image {
+					id: icon
+					anchors.fill: parent
+					anchors.margins: 4
+					source: card.iconSource
+					sourceSize: Qt.size(64, 64)
+					fillMode: Image.PreserveAspectFit
+					asynchronous: true
+					visible: status === Image.Ready
+				}
+
+				Text {
+					anchors.centerIn: parent
+					visible: !icon.visible
+					text: "󰂚"
+					font.pixelSize: 18
+					font.family: theme.iconFont
+					color: card.stripeColor
+				}
 			}
 
-			Item {
-				id: cardContent
-				anchors.fill: parent
-				anchors.margins: 14
-				anchors.leftMargin: 28
-				implicitHeight: notiLayout.implicitHeight
+			Column {
+				width: parent.width - 46
+				spacing: 3
 
-				ColumnLayout {
-					id: notiLayout
+				Item {
 					width: parent.width
-					spacing: 10
+					height: 16
 
-					RowLayout {
-						Layout.fillWidth: true
-						spacing: 10
+					Text {
+						anchors.left: parent.left
+						anchors.right: closeButton.left
+						anchors.verticalCenter: parent.verticalCenter
+						text: {
+							if (!card.notification) return ""
+							const time = Notifications.now, ago = Notifications.relativeTime(card.notification)
+							// The center's group header already names the app
+							if (!card.toast) return ago
+							return (card.notification.appName || "Notification") + (ago ? " · " + ago : "")
+						}
+						font.pixelSize: 11
+						font.family: theme.fontFamily
+						font.weight: 600
+						color: theme.textDisabled
+						elide: Text.ElideRight
+					}
+
+					Text {
+						id: closeButton
+						anchors.right: parent.right
+						anchors.verticalCenter: parent.verticalCenter
+						visible: card.toast || card.hovered
+						text: "✕"
+						font.pixelSize: 12
+						color: closeMouse.containsMouse ? theme.negative : theme.textDisabled
+
+						MouseArea {
+							id: closeMouse
+							anchors.fill: parent
+							anchors.margins: -6
+							hoverEnabled: true
+							cursorShape: Qt.PointingHandCursor
+							onClicked: {
+								if (!card.notification) return
+								if (card.toast) Notifications.removeToast(card.notification)
+								else Notifications.dismiss(card.notification)
+							}
+						}
+					}
+				}
+
+				Text {
+					width: parent.width
+					visible: text !== ""
+					text: card.notification ? card.notification.summary : ""
+					font.pixelSize: 14
+					font.family: theme.fontFamily
+					font.weight: 700
+					color: theme.foreground
+					wrapMode: Text.Wrap
+					maximumLineCount: 2
+					elide: Text.ElideRight
+				}
+
+				Text {
+					id: body
+					width: parent.width
+					visible: text !== ""
+					// StyledText collapses plain newlines
+					text: card.notification ? card.notification.body.replace(/\n/g, "<br>") : ""
+					textFormat: Text.StyledText
+					font.pixelSize: 13
+					font.family: theme.fontFamily
+					color: theme.foreground
+					opacity: 0.85
+					wrapMode: Text.Wrap
+					maximumLineCount: card.expanded ? 1000 : 3
+					elide: Text.ElideRight
+				}
+
+				Text {
+					visible: body.truncated || card.expanded
+					text: card.expanded ? "Show less" : "Show more"
+					font.pixelSize: 11
+					font.family: theme.fontFamily
+					font.weight: 700
+					color: theme.accent
+
+					MouseArea {
+						anchors.fill: parent
+						anchors.margins: -4
+						cursorShape: Qt.PointingHandCursor
+						onClicked: card.expanded = !card.expanded
+					}
+				}
+
+				Flow {
+					width: parent.width
+					spacing: 6
+					topPadding: 4
+					visible: actionRepeater.count > 0
+
+					Repeater {
+						id: actionRepeater
+						model: card.notification ? card.notification.actions.filter(a => a.identifier !== "default") : []
 
 						Rectangle {
-							implicitWidth: 32
-							implicitHeight: 32
-							radius: 10
-							color: theme.surface
-							border.color: theme.border
+							required property var modelData
+							width: actionLabel.implicitWidth + 22
+							height: 28
+							radius: 14
+							color: actionMouse.containsMouse ? theme.hover : theme.surface
 							border.width: 1
+							border.color: actionMouse.containsMouse ? theme.accent : theme.border
 
 							Text {
+								id: actionLabel
 								anchors.centerIn: parent
-								text: "󰂚"
-								font.pixelSize: 16
-								font.family: theme.iconFont
-								color: theme.accent
-							}
-						}
-
-						ColumnLayout {
-							Layout.fillWidth: true
-							spacing: 2
-
-							Text {
-								id: title
-								text: notiItem ? notiItem.summary || "Notification" : ""
-								font.pixelSize: 16
-								font.family: theme.fontFamily
-								font.weight: 700
-								color: theme.foreground
-								wrapMode: Text.Wrap
-								maximumLineCount: 2
-								elide: Text.ElideRight
-								Layout.fillWidth: true
-								enabled: !!notiItem
-								visible: !!notiItem
-							}
-
-								Text {
-									text: notiItem ? notiItem.appName || "" : ""
-									font.pixelSize: 11
-									font.family: theme.fontFamily
-									color: theme.textDisabled
-									opacity: 0.85
-									visible: text !== ""
-								}
-						}
-					}
-
-					Rectangle {
-						Layout.fillWidth: true
-						implicitHeight: bodyText.implicitHeight + 18
-						radius: 12
-						color: theme.surface
-						border.color: theme.border
-						border.width: 1
-						visible: bodyText.text !== ""
-
-						Text {
-							id: bodyText
-							anchors.fill: parent
-							anchors.margins: 10
-							text: notiItem ? notiItem.body || "" : ""
-							font.pixelSize: 14
-							font.family: theme.fontFamily
-							color: theme.foreground
-							wrapMode: Text.Wrap
-							clip: false
-							enabled: !!notiItem
-						}
-					}
-
-					RowLayout {
-						id: notiActionBtnLayout
-						Layout.fillWidth: true
-						spacing: 8
-						enabled: !!notiItem
-						visible: !!notiItem
-
-						Repeater {
-							model: notiItem ? notiItem.actions || [] : []
-
-							Button {
-								id: notiItemActionBtn
 								text: modelData.text
-								Layout.fillWidth: true
+								font.pixelSize: 12
+								font.family: theme.fontFamily
+								font.weight: 600
+								color: theme.foreground
+							}
 
-								onClicked: {
-									if (!modelData || typeof modelData.invoke !== 'function') {
-										console.error("Invalid notification action")
-										return
-									}
-									console.log("Invoking action for notification")
-									modelData.invoke()
-								}
-
-								contentItem: Text {
-									text: notiItemActionBtn.text
-									font.pixelSize: 13
-									font.family: theme.fontFamily
-									font.weight: 700
-									horizontalAlignment: Text.AlignHCenter
-									verticalAlignment: Text.AlignVCenter
-									color: theme.foreground
-								}
-
-								background: Rectangle {
-									implicitHeight: 38
-									radius: 11
-									color: notiItemActionBtn.hovered ? theme.hover : theme.surface
-									border.color: notiItemActionBtn.hovered ? theme.accent : theme.border
-									border.width: 1
-								}
+							MouseArea {
+								id: actionMouse
+								anchors.fill: parent
+								hoverEnabled: true
+								cursorShape: Qt.PointingHandCursor
+								onClicked: modelData.invoke()
 							}
 						}
 					}
 				}
 			}
+		}
+
+		// Toast countdown; pauses while hovered or while the user is idle
+		Rectangle {
+			visible: card.timeoutMs > 0
+			anchors.bottom: parent.bottom
+			width: parent.width * card.remaining
+			height: 3
+			color: card.stripeColor
+			opacity: 0.6
 		}
 	}
 }

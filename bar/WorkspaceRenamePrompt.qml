@@ -4,6 +4,7 @@ import Quickshell.Io
 import "../components"
 import "../services"
 
+// Inline rename prompt for a virtual desktop (openFor takes a vdesk from `hyprctl -j printstate`).
 Rectangle {
 	id: root
 
@@ -58,16 +59,11 @@ Rectangle {
 			return
 		}
 		if (workspaceId < 1) {
-			errorText = "No workspace"
+			errorText = "No desk"
 			return
 		}
 		if (nextName === "") {
 			errorText = "Name required"
-			nameField.forceActiveFocus()
-			return
-		}
-		if (nextName.match(/^special:/)) {
-			errorText = "Reserved name"
 			nameField.forceActiveFocus()
 			return
 		}
@@ -76,15 +72,18 @@ Rectangle {
 			return
 		}
 
-		pendingName = nextName
-		renameProcess.command = ["hyprctl", "dispatch", renameDispatcher(workspaceId, pendingName)]
+		// vdesk names: the plugin's names format is "id:name,id:name", so no commas/newlines
+		pendingName = nextName.replace(/[,\n]/g, " ")
+		renameProcess.command = ["sh", "-c", root.renameScript, "sh", String(workspaceId), pendingName]
 		renameProcess.running = true
 	}
 
-	function renameDispatcher(id, name) {
-		const escapedName = name.replace(/\\/g, "\\\\").replace(/'/g, "\\'")
-		return "hl.dsp.workspace.rename({workspace=" + id + ",name='" + escapedName + "'})"
-	}
+	// Rewrite this vdesk's line in ~/.config/hypr/vdesk-names (read by hyprland.lua),
+	// re-read it into the plugin's names option, and run printdesk, which makes the
+	// plugin re-parse names. Avoids `hyprctl reload`, which stalls the screen.
+	readonly property string renameScript: 'f="$HOME/.config/hypr/vdesk-names"; touch "$f" && '
+		+ '{ grep -v "^$1:" "$f"; printf "%s:%s\\n" "$1" "$2"; } > "$f.tmp" && mv "$f.tmp" "$f" && '
+		+ 'hyprctl dispatch "function() reloadVdeskNames() end" | grep -qx ok && hyprctl printdesk >/dev/null'
 
 	Process {
 		id: renameProcess
@@ -132,7 +131,7 @@ Rectangle {
 			leftPadding: 8
 			rightPadding: 8
 			selectByMouse: true
-			placeholderText: "Workspace name"
+			placeholderText: "Desk name"
 			font.pixelSize: 13
 			font.family: theme.fontFamily
 			color: theme.foreground

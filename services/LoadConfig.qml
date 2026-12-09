@@ -59,6 +59,8 @@ Singleton {
             ThemeManager.emacsThemeSyncEnabled = true
             ThemeManager.kittyThemeSyncEnabled = true
             ThemeManager.rofiThemeSyncEnabled = true
+            ThemeManager.paletteSyncEnabled = true
+            ThemeManager.syncPalette()
             ThemeManager.syncEmacsTheme()
             ThemeManager.syncKittyTheme()
             ThemeManager.syncRofiTheme()

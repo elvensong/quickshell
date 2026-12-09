@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell.Io
+import Quickshell.Bluetooth
 import "../components"
 import "../services"
 
@@ -63,6 +64,21 @@ Item {
                         root.toggleIcon(wifiIcon.mouseArea, wifiIcon.actionType)
                     }
                 }
+
+            IconButton {
+                id: bluetoothIcon
+                readonly property var adapter: Bluetooth.defaultAdapter
+                readonly property bool powered: !!adapter && adapter.enabled
+                readonly property bool connected: powered && adapter.devices.values.some(d => d.connected)
+                width: 30
+                height: 30
+                fontSize: 21
+                actionType: "bluetooth"
+                icon: connected ? "󰂱" : powered ? "󰂯" : "󰂲"
+                iconColor: connected ? theme.accent : powered ? theme.primary : theme.textDisabled
+
+                onClicked: root.toggleIcon(bluetoothIcon.mouseArea, bluetoothIcon.actionType)
+            }
 
             // Show Ethernet icon if Ethernet is connected
             Text {

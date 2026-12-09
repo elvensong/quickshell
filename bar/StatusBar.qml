@@ -89,6 +89,10 @@ PanelWindow	{
 			height: parent.height
 			spacing: 8
 
+			KeyLocks {
+				anchors.verticalCenter: parent.verticalCenter
+			}
+
 			SystemTrayPanel {
 				parentWindow: statusBar
 				anchors.verticalCenter: parent.verticalCenter
@@ -105,17 +109,28 @@ PanelWindow	{
 			}
 
 			Item {
-				width: 70
+				width: 76
+				height: parent.height
+
+				DockerWidget {
+					id: dockerWidget
+					anchors.centerIn: parent
+				}
+			}
+
+			Item {
+				width: 100
 				height: parent.height
 
 				Battery {
+					id: batteryWidget
 					parentWindow: statusBar
 					anchors.centerIn: parent
 				}
 			}
 
 			Item {
-				width: 108
+				width: 146
 				height: parent.height
 
 				NetworkWidget {
@@ -144,6 +159,10 @@ PanelWindow	{
 				}
 			}
 
+			NotificationBell {
+				anchors.verticalCenter: parent.verticalCenter
+			}
+
 			IconButton {
 				id: powerBtn
 				width: 40
@@ -168,6 +187,8 @@ PanelWindow	{
 
 	Component.onCompleted: {
 		weatherWidget.clicked.connect(toggleIcon)
+		dockerWidget.clicked.connect(toggleIcon)
+		batteryWidget.clicked.connect(toggleIcon)
 		networkWidget.toggleIcon.connect(toggleIcon)
 		clockWidget.clicked.connect(toggleIcon)
 		networkWidget.enterIcon.connect(enterIcon)

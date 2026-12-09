@@ -1,5 +1,6 @@
 pragma Singleton
 import QtQuick
+import Quickshell
 import Quickshell.Io
 import "../themes"
 
@@ -13,6 +14,7 @@ Item {
     property bool emacsThemeSyncEnabled: false
     property bool kittyThemeSyncEnabled: false
     property bool rofiThemeSyncEnabled: false
+    property bool paletteSyncEnabled: false
     property string requestedEmacsThemeName: ""
     property string lastSyncedEmacsThemeName: ""
     property string inFlightEmacsThemeName: ""
@@ -231,6 +233,57 @@ Item {
         syncEmacsTheme()
         syncKittyTheme()
         syncRofiTheme()
+        // callLater: currentTheme is set before currentThemeMode, so isDark is stale right now
+        Qt.callLater(syncPalette)
+    }
+
+    // Exports the palette for qutebrowser (palette.json) and Qt apps (qt6ct scheme),
+    // and flips the system light/dark preference for GTK and Chromium-based apps.
+    function syncPalette() {
+        if (!paletteSyncEnabled || !currentTheme) {
+            return
+        }
+
+        const t = currentTheme
+        const roles = ["background", "foreground", "primary", "accent", "positive", "negative", "warning",
+                       "border", "hover", "focus", "selected", "textDisabled", "surface", "shadow"]
+        const palette = { dark: isDark }
+        for (const role of roles) {
+            palette[role] = t[role].toString()
+        }
+        qutebrowserPalette.setText(JSON.stringify(palette, null, 2) + "\n")
+
+        // QPalette role order: WindowText Button Light Midlight Dark Mid Text BrightText ButtonText Base Window
+        // Shadow Highlight HighlightedText Link LinkVisited AlternateBase NoRole ToolTipBase ToolTipText PlaceholderText
+        const row = text => [text, t.surface, t.hover, t.hover, t.border, t.border, text, t.background, text,
+                             t.background, t.background, t.shadow, t.primary, t.background, t.accent, t.accent,
+                             t.hover, t.background, t.surface, text, t.textDisabled].map(c => c.toString()).join(", ")
+        qt6ctScheme.setText("[ColorScheme]\n"
+            + "active_colors=" + row(t.foreground) + "\n"
+            + "disabled_colors=" + row(t.textDisabled) + "\n"
+            + "inactive_colors=" + row(t.foreground) + "\n")
+
+        Quickshell.execDetached([
+            "sh", "-c",
+            "gsettings set org.gnome.desktop.interface color-scheme \"prefer-$1\"; " +
+            "gsettings set org.gnome.desktop.interface gtk-theme \"$2\"; " +
+            "pgrep -f '^/usr/bin/python[0-9.]* /usr/bin/qutebrowser' >/dev/null && qutebrowser ':config-source'",
+            "sh", isDark ? "dark" : "light", isDark ? "Adwaita-dark" : "Adwaita"
+        ])
+    }
+
+    FileView {
+        id: qutebrowserPalette
+        path: Quickshell.env("HOME") + "/.config/qutebrowser/palette.json"
+        blockWrites: true
+        preload: false
+    }
+
+    FileView {
+        id: qt6ctScheme
+        path: Quickshell.env("HOME") + "/.config/qt6ct/colors/quickshell.conf"
+        blockWrites: true
+        preload: false
     }
 
     Process {
